@@ -1,306 +1,405 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  SafeAreaView,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard,
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  SafeAreaView, 
+  Dimensions,
+  Image,
+  Animated,
+  StatusBar,
+  Alert
 } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useForm, SubmitHandler, Controller } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import PrimaryButton from '../../components/PrimaryButton';
-import { spacing, colors } from '../../utils/theme';
-import ProgressBar from '../../components/ProgressBar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAppDispatch } from '../../store/hooks';
 import { setPersonal } from '../../store/features/profileSlice';
+import StepProgressBar from '../../components/StepProgressBar';
+import GenderSelector from '../../components/GenderSelector';
+import AgeSelector from '../../components/AgeSelector';
+import WeightSelector from '../../components/WeightSelector';
+import HeightSelector from '../../components/HeightSelector';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 
-// ---------- Schema ----------
-const schema = z.object({
-  name: z.string().min(2, 'Please enter at least 2 characters.'),
-  age: z.number().int().min(13, 'You must be at least 13.').max(80, 'Please enter a valid age.'),
-  gender: z.enum(['male', 'female', 'other']),
-  weightKg: z.number().min(25, 'Weight seems too low.').max(300, 'Weight seems too high.'),
-  heightCm: z.number().min(120, 'Height seems too low.').max(230, 'Height seems too high.'),
-});
-
-type FormData = z.infer<typeof schema>;
 type Props = NativeStackScreenProps<RootStackParamList, 'PersonalInfo'>;
 
-const toNumberOrUndef = (t: string) => {
-  const n = Number(t);
-  return Number.isFinite(n) ? n : (undefined as unknown as number);
-};
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+interface PersonalInfo {
+  name: string;
+  gender: 'male' | 'female' | 'other' | null;
+  age: number | null;
+  weight: number | null;
+  weightUnit: 'kg' | 'lb';
+  height: number | null;
+}
+
+const stepTitles = ['Gender', 'Age', 'Weight', 'Height', 'Name'];
 
 export default function PersonalInfoScreen({ navigation }: Props) {
   const dispatch = useAppDispatch();
-  const [hasRestored, setHasRestored] = useState(false);
-
-  const ageRef = useRef<TextInput>(null);
-  const weightRef = useRef<TextInput>(null);
-  const heightRef = useRef<TextInput>(null);
-
-  const {
-    control,
-    handleSubmit,
-    reset,
-    watch,
-    formState: { errors, isValid, isSubmitting, dirtyFields },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    mode: 'onChange',
-    defaultValues: {
-      name: '',
-      age: undefined as unknown as number,
-      gender: undefined as unknown as 'male' | 'female' | 'other',
-      weightKg: undefined as unknown as number,
-      heightCm: undefined as unknown as number,
-    },
+  const [currentStep, setCurrentStep] = useState(0);
+  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>({
+    name: '',
+    gender: null,
+    age: null,
+    weight: null,
+    weightUnit: 'kg',
+    height: null,
   });
+  
+  const fadeAnim = useRef(new Animated.Value(1)).current;
+  const slideAnim = useRef(new Animated.Value(0)).current;
 
-  // ---------- Progress (mirror schema rules) ----------
-  const values = watch();
+  const animateStepChange = (direction: 'next' | 'prev') => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: direction === 'next' ? -50 : 50,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    });
+  };
 
-  const validName = values.name?.trim().length >= 2;
-  const validAge = Number.isFinite(values.age) && values.age! >= 13 && values.age! <= 80;
-  const validGender = !!values.gender;
-  const validWeight = Number.isFinite(values.weightKg) && values.weightKg! >= 25 && values.weightKg! <= 300;
-  const validHeight = Number.isFinite(values.heightCm) && values.heightCm! >= 120 && values.heightCm! <= 230;
+  const handleNext = () => {
+    if (currentStep < stepTitles.length - 1) {
+      animateStepChange('next');
+      setCurrentStep(currentStep + 1);
+    } else {
+      handleSubmit();
+    }
+  };
 
-  const completedCount =
-    (validName ? 1 : 0) +
-    (validAge ? 1 : 0) +
-    (validGender ? 1 : 0) +
-    (validWeight ? 1 : 0) +
-    (validHeight ? 1 : 0);
+  const handlePrev = () => {
+    if (currentStep > 0) {
+      animateStepChange('prev');
+      setCurrentStep(currentStep - 1);
+    }
+  };
 
-  const progress = completedCount / 5;
+  const handleSubmit = () => {
+    // Validate all fields
+    if (!personalInfo.name.trim()) {
+      Alert.alert('Missing Information', 'Please enter your name');
+      setCurrentStep(4); // Go to name step
+      return;
+    }
+    if (!personalInfo.gender) {
+      Alert.alert('Missing Information', 'Please select your gender');
+      setCurrentStep(0);
+      return;
+    }
+    if (!personalInfo.age) {
+      Alert.alert('Missing Information', 'Please select your age');
+      setCurrentStep(1);
+      return;
+    }
+    if (!personalInfo.weight) {
+      Alert.alert('Missing Information', 'Please select your weight');
+      setCurrentStep(2);
+      return;
+    }
+    if (!personalInfo.height) {
+      Alert.alert('Missing Information', 'Please select your height');
+      setCurrentStep(3);
+      return;
+    }
 
-  // ---------- Autosave draft ----------
-  useEffect(() => {
-    const id = setTimeout(async () => {
-      try {
-        await AsyncStorage.setItem('personalDraft', JSON.stringify(values));
-      } catch {}
-    }, 300);
-    return () => clearTimeout(id);
-  }, [values]);
+    // Convert weight to kg if needed
+    const weightKg = personalInfo.weightUnit === 'lb' 
+      ? personalInfo.weight * 0.453592 
+      : personalInfo.weight;
 
-  useEffect(() => {
-    (async () => {
-      const saved = await AsyncStorage.getItem('personalDraft');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          reset({ ...parsed });
-          setHasRestored(true);
-        } catch {}
-      }
-    })();
-  }, [reset]);
+    const profileData = {
+      name: personalInfo.name.trim(),
+      age: personalInfo.age,
+      gender: personalInfo.gender,
+      weightKg: Math.round(weightKg * 10) / 10, // Round to 1 decimal
+      heightCm: personalInfo.height,
+    };
 
-  const onSubmit: SubmitHandler<FormData> = async (data) => {
-    dispatch(setPersonal(data));
-    await AsyncStorage.removeItem('personalDraft');
+    dispatch(setPersonal(profileData));
     navigation.navigate('Goal');
   };
 
-  const Err = ({ msg }: { msg?: string }) =>
-    !!msg ? (
-      <Text accessibilityLiveRegion="polite" style={{ color: '#fca5a5', marginTop: 4 }}>
-        {msg}
-      </Text>
-    ) : null;
+  const isStepValid = () => {
+    switch (currentStep) {
+      case 0: return personalInfo.gender !== null;
+      case 1: return personalInfo.age !== null;
+      case 2: return personalInfo.weight !== null;
+      case 3: return personalInfo.height !== null;
+      case 4: return personalInfo.name.trim().length >= 2;
+      default: return false;
+    }
+  };
+
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case 0:
+        return (
+          <GenderSelector
+            selectedGender={personalInfo.gender}
+            onSelect={(gender) => setPersonalInfo(prev => ({ ...prev, gender }))}
+          />
+        );
+      case 1:
+        return (
+          <AgeSelector
+            selectedAge={personalInfo.age}
+            onSelect={(age) => setPersonalInfo(prev => ({ ...prev, age }))}
+          />
+        );
+      case 2:
+        return (
+          <WeightSelector
+            selectedWeight={personalInfo.weight}
+            selectedUnit={personalInfo.weightUnit}
+            onWeightChange={(weight) => setPersonalInfo(prev => ({ ...prev, weight }))}
+            onUnitChange={(weightUnit) => setPersonalInfo(prev => ({ ...prev, weightUnit }))}
+          />
+        );
+      case 3:
+        return (
+          <HeightSelector
+            selectedHeight={personalInfo.height}
+            onSelect={(height) => setPersonalInfo(prev => ({ ...prev, height }))}
+          />
+        );
+      case 4:
+        return (
+          <View style={{ marginTop: 20 }}>
+            <Text style={{
+              color: '#FFFFFF',
+              fontSize: 16,
+              fontWeight: '600',
+              marginBottom: 12,
+            }}>
+              Full Name
+            </Text>
+            <TextInput
+              placeholder="Enter your full name"
+              placeholderTextColor="#666666"
+              value={personalInfo.name}
+              onChangeText={(name) => setPersonalInfo(prev => ({ ...prev, name }))}
+              style={{
+                backgroundColor: '#18181F',
+                borderWidth: 2,
+                borderColor: personalInfo.name ? '#D8FF3E' : '#333333',
+                borderRadius: 12,
+                paddingHorizontal: 16,
+                paddingVertical: 16,
+                fontSize: 16,
+                color: '#FFFFFF',
+                shadowColor: personalInfo.name ? '#D8FF3E' : 'transparent',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: personalInfo.name ? 0.2 : 0,
+                shadowRadius: personalInfo.name ? 8 : 0,
+                elevation: personalInfo.name ? 4 : 0,
+              }}
+            />
+          </View>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const getStepTitle = () => {
+    switch (currentStep) {
+      case 0: return "What's Your Gender?";
+      case 1: return "How Old Are You?";
+      case 2: return "What's Your Weight?";
+      case 3: return "What's Your Height?";
+      case 4: return "What's Your Name?";
+      default: return "";
+    }
+  };
+
+  const getStepDescription = () => {
+    switch (currentStep) {
+      case 0: return "This helps us personalize your fitness journey and provide accurate recommendations.";
+      case 1: return "Your age helps us calculate appropriate workout intensity and nutritional needs.";
+      case 2: return "We'll use this to calculate your BMI and create personalized meal plans.";
+      case 3: return "Height is essential for accurate BMI calculation and workout customization.";
+      case 4: return "We'd love to know what to call you! This makes your experience more personal.";
+      default: return "";
+    }
+  };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-          <View style={{ flex: 1 }}>
-            <ScrollView
-              contentContainerStyle={{
-                padding: spacing(2),
-                paddingBottom: spacing(4),
-                gap: spacing(1.25),
-              }}
-              keyboardShouldPersistTaps="handled"
-            >
-              {/* Top progress */}
-              <View style={{ marginBottom: spacing(1) }}>
-                <Text style={{ color: colors.subtext, marginBottom: 6 }}>
-                  Step 1 of 3 • About you
-                </Text>
-                <ProgressBar progress={progress} />
-              </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#0E0E12' }}>
+        <StatusBar barStyle="light-content" backgroundColor="#0E0E12" />
+        
+        {/* Background Image */}
+        <Image
+          source={require('../../../assets/images/movo1.webp')}
+          style={{
+            position: 'absolute',
+            width: screenWidth,
+            height: screenHeight,
+            opacity: 0.15,
+          }}
+          resizeMode="cover"
+        />
+        
+        {/* Dark Overlay */}
+        <View style={{
+          position: 'absolute',
+          width: screenWidth,
+          height: screenHeight,
+          backgroundColor: 'rgba(14, 14, 18, 0.9)',
+        }} />
 
-              <Text style={{ color: colors.text, fontSize: 22, fontWeight: '800' }}>
-                Tell us about you
-              </Text>
-
-              {/* Name */}
-              <Text style={{ color: colors.text, fontWeight: '600' }}>Name</Text>
-              <Controller
-                control={control}
-                name="name"
-                render={({ field: { onChange, value, ref } }) => (
-                  <TextInput
-                    ref={ref}
-                    placeholder="e.g., Aditya Singh"
-                    placeholderTextColor={colors.subtext}
-                    value={value}
-                    onChangeText={onChange}
-                    returnKeyType="next"
-                    onSubmitEditing={() => ageRef.current?.focus()}
-                    style={{
-                      backgroundColor: colors.card,
-                      color: colors.text,
-                      padding: spacing(1.5),
-                      borderRadius: 12,
-                    }}
-                  />
-                )}
-              />
-              <Err msg={errors.name?.message} />
-
-              {/* Age */}
-              <Text style={{ color: colors.text, fontWeight: '600' }}>Age</Text>
-              <Controller
-                control={control}
-                name="age"
-                render={({ field: { onChange, value } }) => (
-                  <TextInput
-                    ref={ageRef}
-                    placeholder="e.g., 21"
-                    placeholderTextColor={colors.subtext}
-                    keyboardType="number-pad"
-                    value={Number.isFinite(value) ? String(value) : ''}
-                    onChangeText={(t) => onChange(toNumberOrUndef(t))}
-                    returnKeyType="next"
-                    onSubmitEditing={() => weightRef.current?.focus()}
-                    style={{
-                      backgroundColor: colors.card,
-                      color: colors.text,
-                      padding: spacing(1.5),
-                      borderRadius: 12,
-                    }}
-                  />
-                )}
-              />
-              <Err msg={errors.age?.message} />
-
-              {/* Gender */}
-              <Text style={{ color: colors.text, fontWeight: '600' }}>Gender</Text>
-              <Controller
-                control={control}
-                name="gender"
-                render={({ field: { onChange, value } }) => (
-                  <View
-                    style={{
-                      backgroundColor: colors.card,
-                      borderRadius: 12,
-                      paddingHorizontal: spacing(1),
-                    }}
-                  >
-                    <Picker
-                      selectedValue={value ?? ''}
-                      onValueChange={onChange}
-                      style={{ color: colors.text }}
-                      dropdownIconColor={colors.text}
-                    >
-                      <Picker.Item label="Select gender" value="" />
-                      <Picker.Item label="Male" value="male" />
-                      <Picker.Item label="Female" value="female" />
-                      <Picker.Item label="Other" value="other" />
-                    </Picker>
-                  </View>
-                )}
-              />
-              <Err msg={errors.gender?.message} />
-
-              {/* Weight */}
-              <Text style={{ color: colors.text, fontWeight: '600' }}>Weight (kg)</Text>
-              <Controller
-                control={control}
-                name="weightKg"
-                render={({ field: { onChange, value } }) => (
-                  <TextInput
-                    ref={weightRef}
-                    placeholder="e.g., 68"
-                    placeholderTextColor={colors.subtext}
-                    keyboardType="decimal-pad"
-                    value={Number.isFinite(value) ? String(value) : ''}
-                    onChangeText={(t) => onChange(toNumberOrUndef(t))}
-                    returnKeyType="next"
-                    onSubmitEditing={() => heightRef.current?.focus()}
-                    style={{
-                      backgroundColor: colors.card,
-                      color: colors.text,
-                      padding: spacing(1.5),
-                      borderRadius: 12,
-                    }}
-                  />
-                )}
-              />
-              <Err msg={errors.weightKg?.message} />
-
-              {/* Height */}
-              <Text style={{ color: colors.text, fontWeight: '600' }}>Height (cm)</Text>
-              <Controller
-                control={control}
-                name="heightCm"
-                render={({ field: { onChange, value } }) => (
-                  <TextInput
-                    ref={heightRef}
-                    placeholder="e.g., 172"
-                    placeholderTextColor={colors.subtext}
-                    keyboardType="decimal-pad"
-                    value={Number.isFinite(value) ? String(value) : ''}
-                    onChangeText={(t) => onChange(toNumberOrUndef(t))}
-                    returnKeyType="done"
-                    style={{
-                      backgroundColor: colors.card,
-                      color: colors.text,
-                      padding: spacing(1.5),
-                      borderRadius: 12,
-                    }}
-                  />
-                )}
-              />
-              <Err msg={errors.heightCm?.message} />
-            </ScrollView>
-
-            {/* ---------- Sticky Footer ---------- */}
-            <View style={{ padding: spacing(2), borderTopWidth: 1, borderTopColor: '#222' }}>
-              <PrimaryButton
-                title={isSubmitting ? 'Saving…' : 'Next'}
-                onPress={handleSubmit(onSubmit)}
-                disabled={!isValid || isSubmitting}
-              />
-              <Text
-                style={{
-                  color: colors.subtext,
-                  fontSize: 12,
-                  textAlign: 'center',
-                  marginTop: 8,
-                }}
-              >
-                Your info is autosaved locally. You can edit this later.
-              </Text>
-            </View>
+        <View style={{ flex: 1, paddingHorizontal: 24 }}>
+          {/* Header */}
+          <View style={{ 
+            alignItems: 'center', 
+            paddingTop: 20, 
+            marginBottom: 20 
+          }}>
+            <Text style={{
+              color: '#D8FF3E',
+              fontSize: 28,
+              fontWeight: '900',
+              letterSpacing: 1.5,
+              marginBottom: 8,
+            }}>
+              MOVO
+            </Text>
           </View>
-        </TouchableWithoutFeedback>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+
+          {/* Progress Bar */}
+          <StepProgressBar
+            currentStep={currentStep}
+            totalSteps={stepTitles.length}
+            stepTitles={stepTitles}
+          />
+
+          {/* Step Content */}
+          <View style={{ flex: 1, justifyContent: 'center' }}>
+            <Animated.View
+              style={{
+                opacity: fadeAnim,
+                transform: [{ translateY: slideAnim }],
+              }}
+            >
+              {/* Step Title */}
+              <Text style={{
+                color: '#FFFFFF',
+                fontSize: 28,
+                fontWeight: '800',
+                textAlign: 'center',
+                marginBottom: 12,
+                letterSpacing: 0.5,
+              }}>
+                {getStepTitle()}
+              </Text>
+              
+              {/* Step Description */}
+              <Text style={{
+                color: '#A0A0A8',
+                fontSize: 16,
+                textAlign: 'center',
+                lineHeight: 24,
+                marginBottom: 40,
+                paddingHorizontal: 20,
+              }}>
+                {getStepDescription()}
+              </Text>
+
+              {/* Step Content */}
+              {renderStepContent()}
+            </Animated.View>
+          </View>
+
+          {/* Navigation Buttons */}
+          <View style={{ 
+            flexDirection: 'row', 
+            justifyContent: 'space-between', 
+            alignItems: 'center',
+            paddingBottom: 40,
+            gap: 16
+          }}>
+            <TouchableOpacity
+              onPress={handlePrev}
+              disabled={currentStep === 0}
+              style={{
+                flex: 1,
+                paddingVertical: 18,
+                paddingHorizontal: 24,
+                borderRadius: 28,
+                alignItems: 'center',
+                backgroundColor: currentStep === 0 ? '#333333' : '#18181F',
+                borderWidth: 2,
+                borderColor: currentStep === 0 ? '#333333' : '#D8FF3E',
+                shadowColor: currentStep === 0 ? 'transparent' : '#D8FF3E',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: currentStep === 0 ? 0 : 0.2,
+                shadowRadius: currentStep === 0 ? 0 : 6,
+                elevation: currentStep === 0 ? 0 : 4,
+              }}
+            >
+              <Text style={{
+                color: currentStep === 0 ? '#666666' : '#D8FF3E',
+                fontWeight: '700',
+                fontSize: 16,
+                letterSpacing: 0.5,
+              }}>
+                ← Back
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={handleNext}
+              disabled={!isStepValid()}
+              style={{
+                flex: 2,
+                paddingVertical: 18,
+                paddingHorizontal: 32,
+                borderRadius: 28,
+                alignItems: 'center',
+                backgroundColor: isStepValid() ? '#D8FF3E' : '#333333',
+                borderWidth: 2,
+                borderColor: isStepValid() ? '#D8FF3E' : '#333333',
+                shadowColor: isStepValid() ? '#D8FF3E' : 'transparent',
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: isStepValid() ? 0.4 : 0,
+                shadowRadius: isStepValid() ? 12 : 0,
+                elevation: isStepValid() ? 8 : 0,
+              }}
+            >
+              <Text style={{
+                color: isStepValid() ? '#0E0E12' : '#666666',
+                fontWeight: '700',
+                fontSize: 16,
+                letterSpacing: 0.5,
+              }}>
+                {currentStep === stepTitles.length - 1 ? 'Complete Setup →' : 'Next →'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </SafeAreaView>
+    </GestureHandlerRootView>
   );
 }

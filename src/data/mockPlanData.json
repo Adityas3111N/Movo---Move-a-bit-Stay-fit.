@@ -1,0 +1,750 @@
+{
+  "userProfile": {
+    "name": "Alex Johnson",
+    "age": 25,
+    "gender": "male",
+    "height": 175,
+    "weight": 70,
+    "bmi": 22.9,
+    "goal": "cutting",
+    "fitnessLevel": "intermediate"
+  },
+  "workoutPlan": {
+    "_id": "workout_plan_001",
+    "planName": "Cutting Transformation Plan",
+    "planType": "weekly",
+    "startDate": "2024-01-15T00:00:00Z",
+    "endDate": "2024-04-15T00:00:00Z",
+    "isActive": true,
+    "totalDuration": 12,
+    "weeklySchedule": {
+      "monday": {
+        "dayName": "Monday",
+        "focus": "Upper Body Strength",
+        "totalDuration": 45,
+        "workouts": [
+          {
+            "workoutId": "workout_001",
+            "name": "Push-ups",
+            "sets": 3,
+            "reps": 15,
+            "duration": 5,
+            "restTime": 60,
+            "order": 1,
+            "calories": 50,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_002",
+            "name": "Squats",
+            "sets": 4,
+            "reps": 20,
+            "duration": 8,
+            "restTime": 90,
+            "order": 2,
+            "calories": 80,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_003",
+            "name": "Plank",
+            "sets": 3,
+            "reps": 1,
+            "duration": 30,
+            "restTime": 60,
+            "order": 3,
+            "calories": 25,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_004",
+            "name": "Burpees",
+            "sets": 3,
+            "reps": 10,
+            "duration": 8,
+            "restTime": 90,
+            "order": 4,
+            "calories": 100,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_005",
+            "name": "Lunges",
+            "sets": 3,
+            "reps": 12,
+            "duration": 6,
+            "restTime": 60,
+            "order": 5,
+            "calories": 60,
+            "difficulty": "beginner"
+          }
+        ]
+      },
+      "tuesday": {
+        "dayName": "Tuesday",
+        "focus": "Cardio & Core",
+        "totalDuration": 35,
+        "workouts": [
+          {
+            "workoutId": "workout_006",
+            "name": "Mountain Climbers",
+            "sets": 4,
+            "reps": 20,
+            "duration": 8,
+            "restTime": 60,
+            "order": 1,
+            "calories": 80,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_007",
+            "name": "Jumping Jacks",
+            "sets": 3,
+            "reps": 30,
+            "duration": 5,
+            "restTime": 45,
+            "order": 2,
+            "calories": 60,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_008",
+            "name": "High Knees",
+            "sets": 3,
+            "reps": 25,
+            "duration": 6,
+            "restTime": 60,
+            "order": 3,
+            "calories": 70,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_009",
+            "name": "Russian Twists",
+            "sets": 3,
+            "reps": 20,
+            "duration": 4,
+            "restTime": 45,
+            "order": 4,
+            "calories": 40,
+            "difficulty": "intermediate"
+          }
+        ]
+      },
+      "wednesday": {
+        "dayName": "Wednesday",
+        "focus": "Lower Body Strength",
+        "totalDuration": 40,
+        "workouts": [
+          {
+            "workoutId": "workout_010",
+            "name": "Tricep Dips",
+            "sets": 3,
+            "reps": 12,
+            "duration": 6,
+            "restTime": 60,
+            "order": 1,
+            "calories": 50,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_011",
+            "name": "Wall Sits",
+            "sets": 3,
+            "reps": 1,
+            "duration": 45,
+            "restTime": 90,
+            "order": 2,
+            "calories": 60,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_012",
+            "name": "Glute Bridges",
+            "sets": 4,
+            "reps": 15,
+            "duration": 8,
+            "restTime": 60,
+            "order": 3,
+            "calories": 45,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_013",
+            "name": "Calf Raises",
+            "sets": 3,
+            "reps": 20,
+            "duration": 5,
+            "restTime": 45,
+            "order": 4,
+            "calories": 35,
+            "difficulty": "beginner"
+          }
+        ]
+      },
+      "thursday": {
+        "dayName": "Thursday",
+        "focus": "Active Recovery",
+        "totalDuration": 25,
+        "workouts": [
+          {
+            "workoutId": "workout_014",
+            "name": "Butt Kicks",
+            "sets": 3,
+            "reps": 20,
+            "duration": 4,
+            "restTime": 45,
+            "order": 1,
+            "calories": 40,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_015",
+            "name": "Side Plank",
+            "sets": 2,
+            "reps": 1,
+            "duration": 30,
+            "restTime": 60,
+            "order": 2,
+            "calories": 25,
+            "difficulty": "intermediate"
+          }
+        ]
+      },
+      "friday": {
+        "dayName": "Friday",
+        "focus": "Full Body HIIT",
+        "totalDuration": 50,
+        "workouts": [
+          {
+            "workoutId": "workout_001",
+            "name": "Push-ups",
+            "sets": 4,
+            "reps": 12,
+            "duration": 6,
+            "restTime": 60,
+            "order": 1,
+            "calories": 60,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_002",
+            "name": "Squats",
+            "sets": 4,
+            "reps": 15,
+            "duration": 8,
+            "restTime": 75,
+            "order": 2,
+            "calories": 90,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_004",
+            "name": "Burpees",
+            "sets": 4,
+            "reps": 8,
+            "duration": 10,
+            "restTime": 90,
+            "order": 3,
+            "calories": 120,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_006",
+            "name": "Mountain Climbers",
+            "sets": 3,
+            "reps": 25,
+            "duration": 8,
+            "restTime": 60,
+            "order": 4,
+            "calories": 85,
+            "difficulty": "intermediate"
+          },
+          {
+            "workoutId": "workout_003",
+            "name": "Plank",
+            "sets": 3,
+            "reps": 1,
+            "duration": 45,
+            "restTime": 75,
+            "order": 5,
+            "calories": 35,
+            "difficulty": "intermediate"
+          }
+        ]
+      },
+      "saturday": {
+        "dayName": "Saturday",
+        "focus": "Cardio & Flexibility",
+        "totalDuration": 30,
+        "workouts": [
+          {
+            "workoutId": "workout_007",
+            "name": "Jumping Jacks",
+            "sets": 4,
+            "reps": 25,
+            "duration": 6,
+            "restTime": 45,
+            "order": 1,
+            "calories": 70,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_008",
+            "name": "High Knees",
+            "sets": 3,
+            "reps": 30,
+            "duration": 8,
+            "restTime": 60,
+            "order": 2,
+            "calories": 80,
+            "difficulty": "beginner"
+          },
+          {
+            "workoutId": "workout_009",
+            "name": "Russian Twists",
+            "sets": 3,
+            "reps": 15,
+            "duration": 5,
+            "restTime": 45,
+            "order": 3,
+            "calories": 45,
+            "difficulty": "intermediate"
+          }
+        ]
+      },
+      "sunday": {
+        "dayName": "Sunday",
+        "focus": "Rest Day",
+        "totalDuration": 0,
+        "workouts": []
+      }
+    },
+    "weeklyStats": {
+      "totalWorkouts": 18,
+      "totalDuration": 265,
+      "totalCalories": 1200,
+      "averageIntensity": "moderate"
+    },
+    "createdAt": "2024-01-15T00:00:00Z",
+    "updatedAt": "2024-01-15T00:00:00Z"
+  },
+  "dietPlan": {
+    "_id": "diet_plan_001",
+    "planName": "Balanced Cutting Diet",
+    "planType": "weekly",
+    "startDate": "2024-01-15T00:00:00Z",
+    "endDate": "2024-04-15T00:00:00Z",
+    "isActive": true,
+    "totalDuration": 12,
+    "dailyCalorieTarget": 1800,
+    "macroTargets": {
+      "protein": 135,
+      "carbs": 180,
+      "fat": 60,
+      "fiber": 25
+    },
+    "weeklySchedule": {
+      "monday": {
+        "dayName": "Monday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_005",
+            "name": "Overnight Oats",
+            "portion": 1,
+            "order": 1,
+            "calories": 380,
+            "time": "07:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_002",
+            "name": "Grilled Chicken Salad",
+            "portion": 1,
+            "order": 2,
+            "calories": 280,
+            "time": "12:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_004",
+            "name": "Salmon with Roasted Asparagus",
+            "portion": 1,
+            "order": 3,
+            "calories": 350,
+            "time": "19:00"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_015",
+            "name": "Hummus and Veggies",
+            "portion": 1,
+            "order": 4,
+            "calories": 250,
+            "time": "15:30"
+          }
+        ]
+      },
+      "tuesday": {
+        "dayName": "Tuesday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_011",
+            "name": "Avocado Toast",
+            "portion": 1,
+            "order": 1,
+            "calories": 280,
+            "time": "07:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_003",
+            "name": "Quinoa Buddha Bowl",
+            "portion": 1,
+            "order": 2,
+            "calories": 420,
+            "time": "12:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_007",
+            "name": "Vegetable Stir Fry",
+            "portion": 1,
+            "order": 3,
+            "calories": 180,
+            "time": "19:00"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_001",
+            "name": "Greek Yogurt Parfait",
+            "portion": 1,
+            "order": 4,
+            "calories": 320,
+            "time": "15:30"
+          }
+        ]
+      },
+      "wednesday": {
+        "dayName": "Wednesday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_008",
+            "name": "Protein Smoothie Bowl",
+            "portion": 1,
+            "order": 1,
+            "calories": 350,
+            "time": "07:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_010",
+            "name": "Chicken and Rice Bowl",
+            "portion": 1,
+            "order": 2,
+            "calories": 450,
+            "time": "12:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_009",
+            "name": "Mediterranean Pasta",
+            "portion": 1,
+            "order": 3,
+            "calories": 480,
+            "time": "19:00"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_012",
+            "name": "Tuna Salad",
+            "portion": 1,
+            "order": 4,
+            "calories": 320,
+            "time": "15:30"
+          }
+        ]
+      },
+      "thursday": {
+        "dayName": "Thursday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_014",
+            "name": "Egg White Omelette",
+            "portion": 1,
+            "order": 1,
+            "calories": 180,
+            "time": "07:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_006",
+            "name": "Turkey and Avocado Wrap",
+            "portion": 1,
+            "order": 2,
+            "calories": 420,
+            "time": "12:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_013",
+            "name": "Vegetable Soup",
+            "portion": 1,
+            "order": 3,
+            "calories": 220,
+            "time": "19:00"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_015",
+            "name": "Hummus and Veggies",
+            "portion": 1,
+            "order": 4,
+            "calories": 250,
+            "time": "15:30"
+          }
+        ]
+      },
+      "friday": {
+        "dayName": "Friday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_005",
+            "name": "Overnight Oats",
+            "portion": 1,
+            "order": 1,
+            "calories": 380,
+            "time": "07:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_002",
+            "name": "Grilled Chicken Salad",
+            "portion": 1,
+            "order": 2,
+            "calories": 280,
+            "time": "12:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_004",
+            "name": "Salmon with Roasted Asparagus",
+            "portion": 1,
+            "order": 3,
+            "calories": 350,
+            "time": "19:00"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_001",
+            "name": "Greek Yogurt Parfait",
+            "portion": 1,
+            "order": 4,
+            "calories": 320,
+            "time": "15:30"
+          }
+        ]
+      },
+      "saturday": {
+        "dayName": "Saturday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_011",
+            "name": "Avocado Toast",
+            "portion": 1,
+            "order": 1,
+            "calories": 280,
+            "time": "08:00"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_003",
+            "name": "Quinoa Buddha Bowl",
+            "portion": 1,
+            "order": 2,
+            "calories": 420,
+            "time": "13:00"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_009",
+            "name": "Mediterranean Pasta",
+            "portion": 1,
+            "order": 3,
+            "calories": 480,
+            "time": "19:30"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_012",
+            "name": "Tuna Salad",
+            "portion": 1,
+            "order": 4,
+            "calories": 320,
+            "time": "16:00"
+          }
+        ]
+      },
+      "sunday": {
+        "dayName": "Sunday",
+        "meals": [
+          {
+            "mealType": "breakfast",
+            "dietId": "diet_008",
+            "name": "Protein Smoothie Bowl",
+            "portion": 1,
+            "order": 1,
+            "calories": 350,
+            "time": "08:30"
+          },
+          {
+            "mealType": "lunch",
+            "dietId": "diet_010",
+            "name": "Chicken and Rice Bowl",
+            "portion": 1,
+            "order": 2,
+            "calories": 450,
+            "time": "13:30"
+          },
+          {
+            "mealType": "dinner",
+            "dietId": "diet_007",
+            "name": "Vegetable Stir Fry",
+            "portion": 1,
+            "order": 3,
+            "calories": 180,
+            "time": "19:30"
+          },
+          {
+            "mealType": "snack",
+            "dietId": "diet_015",
+            "name": "Hummus and Veggies",
+            "portion": 1,
+            "order": 4,
+            "calories": 250,
+            "time": "16:30"
+          }
+        ]
+      }
+    },
+    "weeklyStats": {
+      "totalMeals": 28,
+      "averageCalories": 1750,
+      "averageProtein": 130,
+      "averageCarbs": 175,
+      "averageFat": 58
+    },
+    "createdAt": "2024-01-15T00:00:00Z",
+    "updatedAt": "2024-01-15T00:00:00Z"
+  },
+  "reminders": {
+    "workoutReminders": [
+      {
+        "day": "monday",
+        "time": "07:00",
+        "message": "Time for your Upper Body Strength workout! 💪",
+        "enabled": true
+      },
+      {
+        "day": "tuesday",
+        "time": "07:00",
+        "message": "Cardio & Core day! Let's get that heart pumping! ❤️",
+        "enabled": true
+      },
+      {
+        "day": "wednesday",
+        "time": "07:00",
+        "message": "Lower Body Strength - build those legs! 🦵",
+        "enabled": true
+      },
+      {
+        "day": "thursday",
+        "time": "07:00",
+        "message": "Active Recovery day - gentle movement! 🧘",
+        "enabled": true
+      },
+      {
+        "day": "friday",
+        "time": "07:00",
+        "message": "Full Body HIIT - push yourself! 🔥",
+        "enabled": true
+      },
+      {
+        "day": "saturday",
+        "time": "08:00",
+        "message": "Weekend Cardio & Flexibility! 🌟",
+        "enabled": true
+      }
+    ],
+    "mealReminders": [
+      {
+        "mealType": "breakfast",
+        "time": "07:00",
+        "message": "Good morning! Time for breakfast! 🌅",
+        "enabled": true
+      },
+      {
+        "mealType": "lunch",
+        "time": "12:30",
+        "message": "Lunch time! Fuel your body! 🥗",
+        "enabled": true
+      },
+      {
+        "mealType": "snack",
+        "time": "15:30",
+        "message": "Healthy snack time! 🍎",
+        "enabled": true
+      },
+      {
+        "mealType": "dinner",
+        "time": "19:00",
+        "message": "Dinner time! End your day right! 🍽️",
+        "enabled": true
+      }
+    ]
+  },
+  "progressTracking": {
+    "weeklyGoals": {
+      "workoutDays": 6,
+      "totalWorkoutMinutes": 265,
+      "totalCaloriesBurned": 1200,
+      "mealsCompleted": 28,
+      "waterIntake": 8
+    },
+    "milestones": [
+      {
+        "id": "milestone_1",
+        "title": "First Week Complete",
+        "description": "Complete your first week of workouts",
+        "target": 6,
+        "current": 0,
+        "reward": 50,
+        "achieved": false
+      },
+      {
+        "id": "milestone_2",
+        "title": "Consistent Eater",
+        "description": "Follow meal plan for 7 days straight",
+        "target": 7,
+        "current": 0,
+        "reward": 75,
+        "achieved": false
+      },
+      {
+        "id": "milestone_3",
+        "title": "Calorie Burner",
+        "description": "Burn 1000 calories in workouts",
+        "target": 1000,
+        "current": 0,
+        "reward": 100,
+        "achieved": false
+      }
+    ]
+  }
+}

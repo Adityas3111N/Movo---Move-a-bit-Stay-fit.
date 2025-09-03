@@ -10,7 +10,7 @@ import PersonalInfoScreen from '../screens/Setup/PersonalInfoScreen';
 import GoalSelectionScreen from '../screens/Setup/GoalSelectionScreen';
 import WorkoutSelectScreen from '../screens/Setup/WorkoutSelectScreen';
 import DietPreferenceScreen from '../screens/Setup/DietPreferenceScreen';
-import CongratsScreen from '../screens/Setup/CongratsScreen';
+import CongratulationsScreen from '../screens/Setup/CongratulationsScreen';
 import PlanGenerationScreen from '../screens/Setup/PlanGenerationScreen';
 import HomeScreen from '../screens/Home/HomeScreen';
 
@@ -23,8 +23,8 @@ export type RootStackParamList = {
   Goal: undefined;
   WorkoutSelect: undefined;
   Diet: undefined;
-  Congrats: undefined;
-  PlanGen: undefined;
+  Congratulations: undefined;
+  PlanGeneration: undefined;
   Home: undefined;
 };
 
@@ -42,8 +42,8 @@ export default function AppNavigator() {
         <Stack.Screen name="Goal" component={GoalSelectionScreen} />
         <Stack.Screen name="WorkoutSelect" component={WorkoutSelectScreen} />
         <Stack.Screen name="Diet" component={DietPreferenceScreen} />
-        <Stack.Screen name="Congrats" component={CongratsScreen} />
-        <Stack.Screen name="PlanGen" component={PlanGenerationScreen} />
+        <Stack.Screen name="Congratulations" component={CongratulationsScreen} />
+        <Stack.Screen name="PlanGeneration" component={PlanGenerationScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
       </Stack.Navigator>
     </NavigationContainer>
